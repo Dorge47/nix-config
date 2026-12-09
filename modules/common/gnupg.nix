@@ -3,7 +3,7 @@
   # GnuPG
   programs.gnupg.agent = {
     enable = true;
-    pinentryPackage = pkgs.pinentry-gtk2; # Need something that works on gui and cli
+    pinentryPackage = pkgs.pinentry-gnome3;
     enableSSHSupport = true;
   };
 }

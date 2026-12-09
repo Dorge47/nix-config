@@ -48,15 +48,26 @@
         valign = "center";
       };
     
-      label = {
-        text = "cmd[update:60000] date +\"%A, %d %B %Y\""; # update every 60 seconds
-        font_size = 25;
-        font_family = "$font";
-    
-        position = "-30, -150";
-        halign = "right";
-        valign = "top";
-      };
+      label = [
+        {
+          text = "$TIME";
+          font_size = 90;
+          font_family = "$font";
+      
+          position = "-30, 0";
+          halign = "right";
+          valign = "top";
+        }
+        {
+          text = "cmd[update:60000] date +\"%A, %d %B %Y\"";
+          font_size = 25;
+          font_family = "$font";
+      
+          position = "-30, -150";
+          halign = "right";
+          valign = "top";
+        }
+      ];
     };
   };
 }
