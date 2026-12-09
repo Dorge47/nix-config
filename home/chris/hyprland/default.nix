@@ -23,8 +23,8 @@ let
 
 in {
   imports = [
-    ./hyprlock.nix
-    ./settings.nix
+    ./hyprlock-retro.nix
+    ./settings-lua.nix
   ];
   home.packages = with pkgs; [
     libnotify
