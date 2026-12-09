@@ -11,9 +11,10 @@
     nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs-darwin";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
   };
   
-  outputs = inputs@{ nixpkgs, nix-darwin, home-manager, ... }:
+  outputs = inputs@{ nixpkgs, nix-darwin, home-manager, chaotic, ... }:
   let secrets = import ./secrets/secrets.nix;
   in {
     nixosConfigurations.desktop = nixpkgs.lib.nixosSystem {
@@ -28,6 +29,9 @@
             inherit inputs secrets;
           };
         }
+        chaotic.nixosModules.nyx-cache
+        chaotic.nixosModules.nyx-overlay
+        chaotic.nixosModules.cachyos-eac
       ];
     };
     nixosConfigurations.prodesk = nixpkgs.lib.nixosSystem {

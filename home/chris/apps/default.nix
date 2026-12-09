@@ -65,6 +65,7 @@ in {
     wowup-cf
     scanmem
     arduino-ide
+    heroic
   ];
   services = {
     mpd = {

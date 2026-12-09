@@ -16,6 +16,7 @@
     ./../../modules/nix/default.nix
     ./../../modules/boot/desktop-initrd-unlock.nix
     ./../../modules/boot/grub.nix
+    ./../../modules/boot/eac.nix
     ./../../modules/common
     ./../../modules/graphical/default.nix
     ./../../modules/hardware/bluetooth.nix

@@ -4,6 +4,7 @@
     { device = "/dev/disk/by-uuid/01D7DC1481BB6E80";
       fsType = "ntfs";
       options = [ "nofail" ];
+      noCheck = true; #Stop NTFS filesystem checking on every restart
     };
     
   fileSystems."/run/media/chris/Basic data partition" = #Windows drive
