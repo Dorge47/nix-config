@@ -8,14 +8,17 @@ let
   user = config.system.primaryUser;
   home = config.users.users.${user}.home;
 
-  llamaModelsDir =
-    "${home}/Library/Application Support/llama.cpp/models";
+  llamaModel =
+    "${home}/Library/Application Support/llama.cpp/models/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf";
 
   openWebuiDataDir =
     "${home}/Library/Application Support/open-webui";
 
   searxSecretFile =
     "${home}/secrets/searxng-secret";
+
+  mmprojFile =
+    "${home}/Library/Application Support/llama.cpp/models/mmproj-F32.gguf";
 
   # This file contains no secret, so putting it in /nix/store is fine.
   searxSettings = pkgs.writeText "searxng-settings.yml" ''
@@ -52,12 +55,11 @@ let
   '';
 
   llamaStart = pkgs.writeShellScript "start-llama-cpp" ''
-    mkdir -p ${lib.escapeShellArg llamaModelsDir}
-
     exec ${pkgs.llama-cpp}/bin/llama-server \
       --host 127.0.0.1 \
       --port 8080 \
-      --models-dir ${lib.escapeShellArg llamaModelsDir} \
+      --model ${lib.escapeShellArg llamaModel} \
+      --mmproj ${lib.escapeShellArg mmprojFile} \
       --models-max 1 \
       --ctx-size 131072 \
       --n-gpu-layers all \

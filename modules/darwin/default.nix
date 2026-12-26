@@ -4,15 +4,18 @@
     ./nix.nix
     ./openssh.nix
     ./../../modules/users/chris-darwin.nix
-    # ./../../modules/services/qwen-darwin.nix
+    ./../../modules/services/qwen-darwin.nix
   ];
   environment.systemPackages = with pkgs; [
     ffmpeg
     fish
     git-crypt
     gnupg
+    mosquitto
+    nodejs
     p7zip
     pinentry_mac
+    pnpm
     python313
   ];
   

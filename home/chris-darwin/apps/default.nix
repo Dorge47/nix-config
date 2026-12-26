@@ -14,6 +14,7 @@ in {
     cowsay
     fastfetch
     (fortune.override { withOffensive = true; })
+    iverilog
     lima
     ncdu
     rclone
